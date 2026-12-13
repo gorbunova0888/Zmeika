@@ -35,10 +35,10 @@ int main() {
 
         bool isObstacle = false;
         for (int i = 0; i < obstacleX.size(); i++) {
-          if (obstacleX[i] == x && obstacleY[i] == y) {
-            isObstacle = true;
-            break;
-          }
+           if (obstacleX[i] == x && obstacleY[i] == y) {
+             isObstacle = true;
+             break;
+           }
         }
 
         if (isSnake) cout << "O ";
@@ -85,6 +85,11 @@ int main() {
 
     if (newHeadX == appleX && newHeadY == appleY) {
       score++;
+
+      if (snakeX.size() == WIDTH * HEIGHT) {
+        cout << "You win! Final score: " << score << "\n";
+        break;
+      }
 
       if (score % 5 == 0) {
         bool placed = false;
