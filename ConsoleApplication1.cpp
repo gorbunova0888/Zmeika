@@ -2,6 +2,7 @@
 #include <vector>
 #include <conio.h>
 #include <ctime>
+#include <windows.h>
 
 using namespace std;
 
@@ -27,16 +28,16 @@ int main() {
         bool isSnake = false;
         for (int i = 0; i < snakeX.size(); i++) {
           if (snakeX[i] == x && snakeY[i] == y) {
-           isSnake = true;
-           break;
+            isSnake = true;
+            break;
           }
         }
 
         bool isObstacle = false;
         for (int i = 0; i < obstacleX.size(); i++) {
           if (obstacleX[i] == x && obstacleY[i] == y) {
-           isObstacle = true;
-           break;
+            isObstacle = true;
+            break;
           }
         }
 
@@ -60,10 +61,8 @@ int main() {
     int newHeadX = snakeX[0] + dirX;
     int newHeadY = snakeY[0] + dirY;
 
-    if (newHeadX < 0 || newHeadX >= WIDTH || newHeadY < 0 || newHeadY >= HEIGHT) {
-      cout << "Game Over! Hit wall.\n";
-      break;
-    }
+    newHeadX = (newHeadX + WIDTH) % WIDTH;
+    newHeadY = (newHeadY + HEIGHT) % HEIGHT;
 
     bool dead = false;
     for (int i = 0; i < snakeX.size() - 1; i++) {
@@ -123,10 +122,12 @@ int main() {
         if (!onSnake) break;
       }
     } else {
-        snakeX.pop_back();
-        snakeY.pop_back();
+      snakeX.pop_back();
+      snakeY.pop_back();
     }
+
+    Sleep(150);
   }
 
-    return 0;
+  return 0;
 }
