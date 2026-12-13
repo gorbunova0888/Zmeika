@@ -11,6 +11,7 @@ int main() {
 
   vector<int> snakeX = { 5, 4, 3 };
   vector<int> snakeY = { 5, 5, 5 };
+  vector<int> obstacleX, obstacleY;
 
   int dirX = 1, dirY = 0;
   int appleX = 8, appleY = 5;
@@ -26,11 +27,21 @@ int main() {
         bool isSnake = false;
         for (int i = 0; i < snakeX.size(); i++) {
           if (snakeX[i] == x && snakeY[i] == y) {
-            isSnake = true;
-            break;
+           isSnake = true;
+           break;
           }
         }
+
+        bool isObstacle = false;
+        for (int i = 0; i < obstacleX.size(); i++) {
+          if (obstacleX[i] == x && obstacleY[i] == y) {
+           isObstacle = true;
+           break;
+          }
+        }
+
         if (isSnake) cout << "O ";
+        else if (isObstacle) cout << "# ";
         else if (x == appleX && y == appleY) cout << "* ";
         else cout << ". ";
       }
@@ -60,8 +71,13 @@ int main() {
         dead = true;
       }
     }
+    for (int i = 0; i < obstacleX.size(); i++) {
+      if (obstacleX[i] == newHeadX && obstacleY[i] == newHeadY) {
+        dead = true;
+      }
+    }
     if (dead) {
-      cout << "Game Over! Hit yourself.\n";
+      cout << "Game Over! Hit yourself or obstacle.\n";
       break;
     }
 
@@ -70,6 +86,30 @@ int main() {
 
     if (newHeadX == appleX && newHeadY == appleY) {
       score++;
+
+      if (score % 5 == 0) {
+        bool placed = false;
+        while (!placed) {
+          int obsX = rand() % WIDTH;
+          int obsY = rand() % HEIGHT;
+          bool isFree = true;
+
+          for (int i = 0; i < snakeX.size(); i++) {
+            if (snakeX[i] == obsX && snakeY[i] == obsY) isFree = false;
+          }
+          for (int i = 0; i < obstacleX.size(); i++) {
+            if (obstacleX[i] == obsX && obstacleY[i] == obsY) isFree = false;
+          }
+          if (obsX == appleX && obsY == appleY) isFree = false;
+
+          if (isFree) {
+            obstacleX.push_back(obsX);
+            obstacleY.push_back(obsY);
+            placed = true;
+          }
+        }
+      }
+
       while (true) {
         appleX = rand() % WIDTH;
         appleY = rand() % HEIGHT;
@@ -77,13 +117,16 @@ int main() {
         for (int i = 0; i < snakeX.size(); i++) {
           if (snakeX[i] == appleX && snakeY[i] == appleY) onSnake = true;
         }
+        for (int i = 0; i < obstacleX.size(); i++) {
+          if (obstacleX[i] == appleX && obstacleY[i] == appleY) onSnake = true;
+        }
         if (!onSnake) break;
       }
     } else {
-      snakeX.pop_back();
-      snakeY.pop_back();
+        snakeX.pop_back();
+        snakeY.pop_back();
     }
   }
 
-  return 0;
+    return 0;
 }
