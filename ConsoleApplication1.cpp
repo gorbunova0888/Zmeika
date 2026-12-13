@@ -7,8 +7,8 @@
 using namespace std;
 
 int main() {
-  const int WIDTH = 15;
-  const int HEIGHT = 10;
+  int WIDTH = 15;
+  int HEIGHT = 10;
 
   vector<int> snakeX = { 5, 4, 3 };
   vector<int> snakeY = { 5, 5, 5 };
@@ -17,6 +17,7 @@ int main() {
   int dirX = 1, dirY = 0;
   int appleX = 8, appleY = 5;
   int score = 0;
+  int moveCount = 0;
 
   srand(time(0));
 
@@ -49,6 +50,7 @@ int main() {
       cout << "\n";
     }
     cout << "Score: " << score << "\n";
+    cout << "Moves: " << moveCount << "\n";
 
     if (_kbhit()) {
       char key = _getch();
@@ -129,6 +131,37 @@ int main() {
     } else {
       snakeX.pop_back();
       snakeY.pop_back();
+    }
+
+    moveCount++;
+
+    if (moveCount % 10 == 0) {
+      int tempWidth = WIDTH;
+      WIDTH = HEIGHT;
+      HEIGHT = tempWidth;
+
+      for (int i = 0; i < snakeX.size(); i++) {
+        int oldX = snakeX[i];
+        int oldY = snakeY[i];
+        snakeX[i] = HEIGHT - 1 - oldY;
+        snakeY[i] = oldX;
+      }
+
+      for (int i = 0; i < obstacleX.size(); i++) {
+        int oldX = obstacleX[i];
+        int oldY = obstacleY[i];
+        obstacleX[i] = HEIGHT - 1 - oldY;
+        obstacleY[i] = oldX;
+      }
+
+      int oldAX = appleX;
+      int oldAY = appleY;
+      appleX = HEIGHT - 1 - oldAY;
+      appleY = oldAX;
+
+      int oldDX = dirX;
+      dirX = -dirY;
+      dirY = oldDX;
     }
 
     Sleep(150);
